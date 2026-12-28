@@ -361,6 +361,9 @@
 
 .mg-mascot-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; min-height: 60px; }
 .mg-mascot-bar__mascot { width: 50px; margin-right: 6px; flex: none; }
+/* during a game Armin stands right beside the Stop button, with the buttons at the right edge */
+.mg-mascot-bar:has(.mg-gbtns) { justify-content: flex-end; }
+.mg-mascot-bar:has(.mg-gbtns) .mg-mascot-bar__mascot { margin-right: 0; }
 .mg-mascot-bar__line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @keyframes mg-bubble { from { transform: scale(0.85); opacity: 0; } }
 @media (max-width: 560px) {
@@ -723,7 +726,7 @@
 .mg-stopped__more { display: grid; place-items: center; min-height: 44px; border-radius: 999px; background: #ffe6e0; color: #a81f28; font-size: 16px; font-weight: 800; cursor: pointer; }
 .mg-stopped__more:hover { background: #ffd8d0; }
 /* Stop, restart, how to play: beside Armin, in his red */
-.mg-gbtns { display: flex; gap: 8px; margin-left: auto; flex: none; }
+.mg-gbtns { display: flex; gap: 8px; flex: none; }
 .mg-gbtns button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px 0 11px; border-radius: 14px;
   background: #d42b33; color: #fff; font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 #a81f28; cursor: pointer;
