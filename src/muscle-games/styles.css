@@ -159,7 +159,7 @@
 }
 .mg-root :where(h1, h2, h3, p, figure) { margin: 0; font-family: inherit; color: inherit; letter-spacing: normal; text-transform: none; }
 .mg-root :where(h1, h2, h3) { line-height: 1.2; font-weight: 700; font-family: var(--font-serif); }
-.mg-root :where(button) { font: inherit; color: inherit; margin: 0; text-transform: none; letter-spacing: normal; line-height: inherit; -webkit-appearance: none; appearance: none; }
+.mg-root :where(button) { background: none; border: 0; border-radius: 0; padding: 0; font: inherit; color: inherit; margin: 0; text-transform: none; letter-spacing: normal; line-height: inherit; -webkit-appearance: none; appearance: none; }
 .mg-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
 .mg-root :where(a) { text-decoration: none; }
 .mg-root svg { display: block; max-width: 100%; height: auto; }
