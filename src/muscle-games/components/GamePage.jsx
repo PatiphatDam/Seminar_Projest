@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useScores } from '../scores.jsx';
 import { MascotBar, useFx } from '../fx/Fx.jsx';
@@ -6,6 +6,7 @@ import { HudContext } from './FrameHead.jsx';
 import { GAMES, MAX_SCORE, bestOf } from '../games/meta.js';
 import { useGamesConfig } from '../config.js';
 import { deliver, onOutboxChange, pendingFor } from '../outbox.js';
+import PlayGate from './HowTo.jsx';
 import Cheer from './Cheer.jsx';
 import PosterResult from './PosterResult.jsx';
 import { CaseFileResult, DrawingResult, ManifestResult } from './StyledResults.jsx';
@@ -183,6 +184,8 @@ export default function GamePage({ game, Game }) {
     setScoreKey(game.keys[0]);
   };
 
+  // Group Sort asks for a mode first and puts the how-to-play card in front of the mode itself.
+  const Gate = game.modeLabels ? Fragment : PlayGate;
   const ResultScreen = result ? screenFor(game, result.key) : null;
 
   return (
@@ -192,15 +195,16 @@ export default function GamePage({ game, Game }) {
 
       <div className="mg-game-stage">
         <HudContext.Provider value={{ score, best: bestOf(game, best) }}>
-          <Game
-            key={run}
-            fresh={run > 0}
-            runId={runIdRef.current}
-            onScore={setScore}
-            onFinish={finish}
-            setScoreKey={setScoreKey}
-            setExitReport={setExitReport}
-          />
+          <Gate key={run} {...(!game.modeLabels && { id: game.id })}>
+            <Game
+              fresh={run > 0}
+              runId={runIdRef.current}
+              onScore={setScore}
+              onFinish={finish}
+              setScoreKey={setScoreKey}
+              setExitReport={setExitReport}
+            />
+          </Gate>
         </HudContext.Provider>
       </div>
 

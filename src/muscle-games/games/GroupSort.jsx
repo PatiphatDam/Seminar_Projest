@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useScores } from '../scores.jsx';
 import { MAX_SCORE } from './meta.js';
 import { ConveyorCoverScene, DetectiveCoverScene } from '../covers.jsx';
+import PlayGate from '../components/HowTo.jsx';
 import Memory from './sort/Memory.jsx';
 import Conveyor from './sort/Conveyor.jsx';
 
@@ -10,14 +11,14 @@ const MODES = [
     id: 'memory',
     title: 'Picture Match',
     icon: '🖼️',
-    desc: 'Pictures and facts are pinned to an evidence board. Tap a picture, then the fact that goes with it. Stage 1: the three types of muscle; stage 2: six levels inside skeletal muscle.',
+    desc: 'Solve the case: tie each muscle picture to its facts.',
     meta: '2 stages · 24 pairs · 3 min · 3 lives',
   },
   {
     id: 'conveyor',
     title: 'Conveyor Sort',
     icon: '📦',
-    desc: 'Crates roll down the factory belt. Press a picture button and the robot arm packs the crate. Stage 1: the three types of muscle; stage 2: six levels inside skeletal muscle.',
+    desc: 'Work the factory: pack each crate into its muscle group.',
     meta: '2 stages · 24 crates · 3 min · 3 lives',
   },
 ];
@@ -77,5 +78,10 @@ export default function GroupSort({ onScore, onFinish, setScoreKey, fresh }) {
     );
   }
   const finish = (score, info) => onFinish(score, { ...info, key: `group-sort:${mode}` });
-  return mode === 'memory' ? <Memory onScore={onScore} onFinish={finish} /> : <Conveyor onScore={onScore} onFinish={finish} />;
+  const Mode = mode === 'memory' ? Memory : Conveyor;
+  return (
+    <PlayGate id={`group-sort:${mode}`}>
+      <Mode onScore={onScore} onFinish={finish} />
+    </PlayGate>
+  );
 }

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useFx } from '../../fx/Fx.jsx';
+import { usePausedClock } from '../../components/play.js';
 import { scoreOutOf10 } from '../meta.js';
+import { RULES } from '../rules.js';
 import FrameHead from '../../components/FrameHead.jsx';
 import { Lives } from '../../components/Hud.jsx';
 import { DECOYS, STEPS, TOTAL_ANSWERS, art } from './levels.js';
@@ -18,8 +20,7 @@ const H = 600;
 // shapes are tested on a half-size copy: a quarter of the pixels to read when a step loads (a 1-px slip is 2 px)
 const MW = W / 2;
 const MH = H / 2;
-const TIME = 300; // seconds
-const LIVES = 3;
+const { time: TIME, lives: LIVES } = RULES.diameter; // seconds
 const CLEARED_MS = 1400; // how long the finished model shows before the next stage
 const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((v) => v[1]);
@@ -228,6 +229,7 @@ export default function Diameter({ onScore, onFinish, runId, setExitReport }) {
   const fx = useFx();
   const st = useRef({ runId, right: 0, answered: 0, lives: LIVES, mistakes: [], done: false, t0: null }); // t0: when the first model is on screen
   const s = st.current;
+  const waiting = usePausedClock(s);
   const [stepIdx, setStepIdx] = useState(0);
   const step = STEPS[stepIdx];
   const [pieces, setPieces] = useState([]); // the tray, shuffled
@@ -261,7 +263,7 @@ export default function Diameter({ onScore, onFinish, runId, setExitReport }) {
     // Leaving after at least one answer still saves the run.
     setExitReport?.(() => (!s.done && s.answered > 0 ? { score: score(), info: report() } : null));
     const id = setInterval(() => {
-      if (s.t0 == null) return;
+      if (s.t0 == null || waiting.current) return;
       const t = Math.max(0, TIME - Math.floor((performance.now() - s.t0) / 1000));
       setLeft(t);
       if (t === 0) {
@@ -453,7 +455,7 @@ export default function Diameter({ onScore, onFinish, runId, setExitReport }) {
         ) : (
           <>
             <b>
-              Clue {partIdx + 1} of {step.parts.length} · find the piece and put it in place
+              Clue {partIdx + 1} of {step.parts.length}
             </b>
             {step.parts[partIdx].clue}
           </>
@@ -499,7 +501,6 @@ export default function Diameter({ onScore, onFinish, runId, setExitReport }) {
           <Piece key={p.id} piece={p} picked={picked?.id === p.id} done={placed.includes(p.id)} wrong={wrong === p.id} onPick={pickPiece} onDrop={dropPiece} />
         ))}
       </div>
-      <p className="mg-zp__tip">Drag a piece onto the model, or tap a piece and then tap where it goes.</p>
     </section>
   );
 }

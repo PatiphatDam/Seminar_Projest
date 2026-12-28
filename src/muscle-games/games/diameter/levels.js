@@ -23,7 +23,7 @@ export const STEPS = [
   {
     id: 'muscle',
     title: 'Whole muscle',
-    say: 'Step 1: the whole muscle. Build the arm from its parts!',
+    say: 'Step 1: the whole muscle.',
     parts: [
       { id: 'biceps', name: 'Biceps brachii', clue: 'A skeletal muscle is a complex organ: muscle fibers, connective tissue, blood vessels and nerves. This one bends the elbow.' },
       { id: 'epimysium', see: 0.5, name: 'Epimysium', clue: 'The outer layer around the entire muscle — mainly dense connective tissue that helps transmit the force of contraction.' },

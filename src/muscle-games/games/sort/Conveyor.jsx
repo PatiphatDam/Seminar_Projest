@@ -2,15 +2,16 @@ import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useFx } from '../../fx/Fx.jsx';
 import { Lives, useCountdown } from '../../components/Hud.jsx';
 import FrameHead, { TimePill } from '../../components/FrameHead.jsx';
+import { usePausedClock } from '../../components/play.js';
 import { scoreOutOf10 } from '../meta.js';
+import { RULES } from '../rules.js';
 import { shuffle } from '../util.js';
 import { STAGES, TOTAL_FACTS, groupOf } from './data.js';
 
 // The same two stages as Picture Match (data.js): the 12 crates of stage 1 (3 bins), then the bins change to the six
 // levels of stage 2 for its 12 crates. A crate packed in the wrong bin or left to fall off costs a heart.
-const TIME = 180;
+const { time: TIME, lives: LIVES } = RULES['group-sort:conveyor'];
 const STAGE_BREAK_MS = 1600;
-const LIVES = 3;
 // The arm slides to the crate, reaches down and closes its claws at REACH_MS, then lifts it away.
 const REACH_MS = 360;
 const GRAB_MS = 720;
@@ -139,6 +140,7 @@ export default function Conveyor({ onScore, onFinish }) {
   const timers = useRef([]);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
   const s = st.current;
+  const waiting = usePausedClock(s);
   const beltRef = useRef(belt);
   beltRef.current = belt;
   const beltEl = useRef(null);
@@ -150,13 +152,13 @@ export default function Conveyor({ onScore, onFinish }) {
   const [left] = useCountdown(TIME, { running: !over, onExpire: () => end('Time’s up! ⏰') });
 
   useEffect(() => {
-    fx.say(`Stage 1: ${STAGES[0].title}. Press a picture button — the robot arm packs the glowing crate!`, 'happy', 'point');
+    fx.say(`Stage 1: ${STAGES[0].title}`, 'happy', 'point');
     let t;
     const spawn = () => {
       if (overRef.current) return;
       const pool = pools[s.stage];
-      // this stage's crates are all out, or the bins are changing: wait
-      if (s.made >= pool.length || performance.now() < s.pause) {
+      // the game is waiting, this stage's crates are all out, or the bins are changing: wait
+      if (waiting.current || s.made >= pool.length || performance.now() < s.pause) {
         t = setTimeout(spawn, 200);
         return;
       }
@@ -172,7 +174,7 @@ export default function Conveyor({ onScore, onFinish }) {
       clearTimeout(t);
       timers.current.forEach(clearTimeout);
     };
-  }, [fx, pools, s]);
+  }, [fx, pools, s, waiting]);
 
   function end(line, complete = false) {
     if (overRef.current) return;
@@ -356,7 +358,6 @@ export default function Conveyor({ onScore, onFinish }) {
           </button>
         ))}
       </div>
-      <p className="mg-legend">Press a picture button — the robot arm grabs the glowing crate and packs it into that group. After 12 crates the bins change for stage 2.</p>
     </section>
   );
 }

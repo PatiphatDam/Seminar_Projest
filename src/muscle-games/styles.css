@@ -201,7 +201,6 @@
   padding: 3px 10px; border-radius: 999px; background: var(--sea-600); color: var(--on-accent); cursor: help;
 }
 .mg-chip { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--card-chip); color: var(--card-text); }
-.mg-legend { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
 
 /* ---------- Armin (muscle-buddy mascot) ---------- */
 /* Set his width: the box is the standing figure. His moves (rendered frames, fx/Armin.jsx) reach outside it. */
@@ -672,6 +671,97 @@
   0% { transform: translate(0, 0) rotate(0); opacity: 1; }
   55% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 1; }
   100% { transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) + 150px)) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ---------- How to play (components/HowTo.jsx) ---------- */
+/* The game stands still behind Armin's card and the 3-2-1. */
+.mg-waiting *, .mg-waiting *::before, .mg-waiting *::after { animation-play-state: paused !important; }
+.mg-page--game:has(.mg-howto) .mg-mascot-bar { visibility: hidden; } /* one Armin at a time */
+.mg-howto {
+  --top: var(--mg-top-inset, 0px); --rest: 306px; /* --rest: the card's height besides the picture */
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow: auto;
+  padding: calc(var(--top) + 6px) 14px calc(14px + var(--mg-bottom-inset, 0px)); background: rgb(11 7 16 / 0.74); animation: mg-fade 0.25s ease-out;
+}
+.mg-howto__wrap { width: min(100%, 384px); }
+.mg-howto__leap { position: relative; z-index: 1; width: 92px; margin: 0 auto -12px; animation: mg-howto-leap 0.8s 0.3s both; }
+@keyframes mg-howto-leap {
+  0% { transform: translateY(70vh); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); }
+  58% { transform: translateY(-46px) rotate(-7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+  86% { transform: scale(1.12, 0.86); }
+  100% { transform: none; }
+}
+.mg-root .mg-howto__card { max-width: none; padding: 14px 14px 13px; animation: mg-howto-card 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes mg-howto-card { from { transform: translateY(50px) scale(0.7); opacity: 0; } }
+.mg-howto__page { display: flex; flex-direction: column; gap: 11px; min-height: calc(var(--pic) + 97px); --pic: min(100vw - 64px, 348px, 100svh - var(--top) - var(--mg-bottom-inset, 0px) - var(--rest)); }
+.mg-howto picture { align-self: center; width: var(--pic); max-width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #1c1438; }
+.mg-howto picture img { display: block; width: 100%; height: 100%; }
+.mg-howto h2 { display: flex; align-items: center; gap: 8px; color: #c9222b; font: 900 21px/1.25 var(--font); }
+.mg-howto h2 i { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: #e5383f; color: #fff; font-size: 17px; font-style: normal; }
+.mg-howto__text p { margin-top: 5px; font-size: 15.5px; line-height: 1.4; }
+.mg-howto__rules { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+.mg-howto__rules li { flex: 1; display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 16px; background: #ffe6e0; }
+.mg-howto__rules li > :first-child { justify-self: center; }
+.mg-howto__rules b { display: block; font-size: 19px; font-weight: 900; line-height: 1.2; }
+.mg-howto__rules .mg-howto__time { font-size: 24px; font-variant-numeric: tabular-nums; }
+.mg-howto__rules span { font-size: 14.5px; line-height: 1.35; }
+.mg-howto__rules .mg-lives { display: flex; gap: 2px; font-size: 26px; line-height: 1; }
+.mg-howto__rules .mg-heart { font-size: inherit; color: #e5383f; animation: mg-howto-beat 1.2s ease-in-out infinite; }
+.mg-howto__rules strong { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #ffc93c; color: #7a3b00; font-size: 28px; font-weight: 900; box-shadow: inset 0 0 0 4px #ffe08a; }
+.mg-howto__clock { width: 70px; height: 70px; transform: rotate(-90deg); }
+.mg-howto__clock circle { fill: #fff; stroke: #f3b9b4; stroke-width: 9; }
+.mg-howto__clock circle + circle { fill: none; stroke: #e5383f; stroke-dasharray: 1; animation: mg-howto-clock 5s linear infinite; }
+@keyframes mg-howto-clock { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+@keyframes mg-howto-beat { 30% { transform: scale(1.18); } 60% { transform: none; } }
+.mg-howto__bar { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.mg-howto__bar button { cursor: pointer; }
+.mg-howto__skip, .mg-howto__next { min-width: 84px; min-height: 46px; font-size: 16px; font-weight: 800; }
+.mg-howto .mg-howto__skip { color: #8a4b4f; }
+.mg-howto .mg-howto__next { border-radius: 999px; background: #d42b33; color: #fff; font-size: 17px; font-weight: 900; box-shadow: 0 4px 0 #a81f28; }
+.mg-howto__next:active { transform: translateY(3px); }
+.mg-howto :focus-visible, .mg-fpill--help:focus-visible { outline: 3px solid #1d6fd8; outline-offset: 2px; }
+.mg-howto__dots { display: flex; }
+.mg-howto__dots button { display: grid; place-items: center; min-width: 22px; height: 44px; }
+.mg-howto__dots button::before { content: ''; width: 10px; height: 10px; border-radius: 9px; background: #f0bab6; transition: width 0.2s; }
+.mg-howto__dots .mg-on::before { width: 24px; background: #e5383f; }
+.mg-countin { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgb(11 7 16 / 0.35); }
+.mg-countin span { color: #fff; font: 900 min(38vw, 190px)/1 var(--font); -webkit-text-stroke: 14px #c9222b; paint-order: stroke fill; animation: mg-countin 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes mg-countin { from { transform: scale(2); opacity: 0; } 45% { transform: none; opacity: 1; } }
+.mg-fpill--help { position: relative; justify-content: center; min-width: 32px; cursor: pointer; }
+@media (max-width: 560px) { /* beside the title, so it takes no row of its own */
+  .mg-fhead, .mg-zp__top { position: relative; }
+  .mg-fpill--help { position: absolute; right: 0; top: -3px; }
+  .mg-fhead__title, .mg-zp__dwg { padding-right: 40px; }
+}
+.mg-fpill--help::after { content: ''; position: absolute; inset: -8px -6px; } /* a finger-sized target */
+@media (min-width: 768px) { .mg-howto { --top: 70px; } } /* wide screens keep the host's top bar */
+/* small phones: a smaller Armin and tighter rules, so the buttons stay in view */
+@media (max-height: 700px) {
+  .mg-howto { --rest: 288px; }
+  .mg-howto__leap { width: 62px; }
+  .mg-howto h2:has(+ .mg-howto__rules) { display: none; }
+  .mg-howto__rules { gap: 6px; }
+  .mg-howto__rules li { grid-template-columns: 58px 1fr; gap: 9px; padding: 5px 9px 5px 5px; }
+  .mg-howto__rules b, .mg-howto__rules .mg-howto__time { font-size: 17px; }
+  .mg-howto__rules span { font-size: 13px; }
+  .mg-howto__rules .mg-lives { font-size: 19px; }
+  .mg-howto__rules strong, .mg-howto__clock { width: 46px; height: 46px; font-size: 22px; }
+}
+@media (max-width: 360px) {
+  .mg-howto__skip, .mg-howto__next { min-width: 72px; }
+  .mg-howto__dots button { min-width: 16px; }
+}
+/* a phone on its side: the picture beside the words */
+@media (max-height: 520px) and (orientation: landscape) {
+  .mg-howto__wrap { display: flex; align-items: flex-end; width: min(100%, 640px); }
+  .mg-howto__leap { width: 60px; margin: 0 -8px 0 0; flex: none; }
+  .mg-howto__card { min-width: 0; }
+  .mg-howto__page { --pic: min(40vw, 100svh - var(--top) - var(--mg-bottom-inset, 0px) - 122px); flex-direction: row; min-height: var(--pic); }
+  .mg-howto__page:has(.mg-howto__rules) { flex-direction: column; }
+  .mg-howto picture { flex: none; align-self: flex-start; }
+  .mg-howto__text { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-howto__leap, .mg-root .mg-howto__card, .mg-howto__rules .mg-heart, .mg-howto__clock circle + circle, .mg-countin span { animation: none; }
 }
 
 /* ---------- Game frame ---------- */
@@ -1545,7 +1635,6 @@
 /* the piece's name, under its picture */
 .mg-zp__pname { max-width: 100%; color: hsl(165 45% 16%); font-size: 11.5px; font-weight: 700; line-height: 1.2; text-align: center; hyphens: auto; overflow-wrap: anywhere; pointer-events: none; }
 .mg-zp__ghost { position: fixed; z-index: 40; width: 110px; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.4)); }
-.mg-zp__tip { margin: 0; color: var(--card-muted); font-size: 13px; text-align: center; }
 @keyframes mg-zp-slot { 50% { opacity: 0.16; } }
 @keyframes mg-zp-in { from { opacity: 0; } }
 @keyframes mg-zp-up { to { transform: translate(-50%, -90%); opacity: 0; } }
@@ -1606,7 +1695,6 @@
 .mg-zp__dim::after { right: 0; }
 .mg-zp__msg { min-height: 0; margin: -2px 0; color: var(--bp-hi); font-size: 14px; }
 .mg-zp__msg:empty { display: none; }
-.mg-zp__tip { color: rgb(232 242 255 / 0.75); }
 .mg-zp__tray { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 0; }
 .mg-zp__piece {
   position: relative; grid-template-rows: auto auto; align-content: start; height: auto; gap: 4px; padding: 6px 6px 5px;

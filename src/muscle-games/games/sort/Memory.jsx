@@ -3,6 +3,7 @@ import { useFx } from '../../fx/Fx.jsx';
 import { Lives, useCountdown } from '../../components/Hud.jsx';
 import FrameHead, { TimePill } from '../../components/FrameHead.jsx';
 import { scoreOutOf10 } from '../meta.js';
+import { RULES } from '../rules.js';
 import { shuffle } from '../util.js';
 import { STAGES, TOTAL_FACTS, groupOf } from './data.js';
 
@@ -10,8 +11,7 @@ import { STAGES, TOTAL_FACTS, groupOf } from './data.js';
 // pictures and six of its facts on an evidence board (stage 1: 3 pictures, two facts each; stage 2: 6 pictures, one
 // fact each). Tap a picture, then a fact that goes with it.
 // A wrong match costs a heart; with no hearts left the game ends.
-const TIME = 180;
-const LIVES = 3;
+const { time: TIME, lives: LIVES } = RULES['group-sort:memory'];
 const ROUND_BREAK_MS = 1100;
 const PER_STAGE = 2; // cases per stage, each with an equal share of every group's facts
 const makeCases = () => STAGES.flatMap((stage, si) => {
@@ -60,7 +60,7 @@ export default function Memory({ onScore, onFinish }) {
   const [left] = useCountdown(TIME, { running: !between && !over, onExpire: () => end(false) });
 
   useEffect(() => {
-    fx.say(`Stage 1: ${STAGES[0].title}. Tap a picture, then the fact that goes with it!`, 'happy', 'point');
+    fx.say(`Stage 1: ${STAGES[0].title}`, 'happy', 'point');
     const list = timers.current;
     return () => list.forEach(clearTimeout);
   }, [fx]);

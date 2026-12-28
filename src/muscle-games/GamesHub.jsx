@@ -3,6 +3,7 @@ import { GAMES, MAX_SCORE, bestOf } from './games/meta.js';
 import { useScores } from './scores.jsx';
 import { BalloonScene, DiameterScene, GroupSortScene } from './covers.jsx';
 import { Armin } from './fx/Armin.jsx';
+import Ear from './components/Ear.jsx';
 import { useGamesConfig } from './config.js';
 
 const SCENES = { 'balloon-pop': BalloonScene, 'group-sort': GroupSortScene, diameter: DiameterScene };
@@ -44,17 +45,6 @@ function GameCard({ g, n }) {
 }
 
 const MOVES = ['hello', 'fidget', 'flex']; // Armin greets, then shows off, resting in between
-
-// A cat ear like the ones on Armin's hood, on a top corner of his speech bubble.
-function Ear({ side }) {
-  return (
-    <svg className={`mg-says__ear mg-says__ear--${side}`} viewBox="0 0 46 40" aria-hidden="true">
-      <path d="M3 40 L9 5 Q10 0 15 3 L44 40Z" fill="#e5383f" />
-      <path d="M10 40 L14 12 L36 40Z" fill="#fff3ea" />
-      <path d="M14 40 L17 22 L31 40Z" fill="#ffb0b4" />
-    </svg>
-  );
-}
 
 export default function GamesHub() {
   const { hubTitle } = useGamesConfig();

@@ -8,7 +8,7 @@ export const GAMES = [
     minutes: '3–4 min',
     keys: ['balloon-pop'],
     resultStyle: 'poster', // end screen: a WANTED poster stamped MISSION COMPLETE (components/PosterResult.jsx)
-    intro: 'Tap the balloon that matches the clue and the wizard zaps it! Each right answer = 1 point. Pop a fire orb 🔥 to burn away a wrong balloon!',
+    intro: 'Good luck! You can do it 💪',
   },
   {
     id: 'group-sort',
@@ -32,7 +32,7 @@ export const GAMES = [
     minutes: '5 min',
     keys: ['diameter'],
     resultStyle: 'drawing', // end screen: an engineering drawing sheet (components/StyledResults.jsx)
-    intro: 'Read each clue, find the right piece and fit it onto the 3D model, then zoom in! 🔬 You have 3 hearts: a wrong piece costs one.',
+    intro: 'Let’s zoom into a muscle! 🔬',
   },
 ];
 

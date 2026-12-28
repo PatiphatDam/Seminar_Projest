@@ -5,6 +5,7 @@ import { useFx } from '../fx/Fx.jsx';
 import { useCountdown } from '../components/Hud.jsx';
 import FrameHead, { TimePill } from '../components/FrameHead.jsx';
 import { scoreOutOf10 } from './meta.js';
+import { RULES } from './rules.js';
 // the raider balloon as one picture (made from AirshipShapes by scripts/airship-svg.mjs): the browser draws it once
 // and reuses it for every balloon, instead of building the drawing again for each balloon every round
 import AIRSHIP from '../airship.svg';
@@ -37,8 +38,7 @@ const CLUES = [
 ];
 
 const ROUNDS = 10;
-const LIVES = 3;
-const TIME = 200; // about 20 s per clue
+const { time: TIME, lives: LIVES } = RULES['balloon-pop'];
 const ATP_MAX = 4;
 // Stripe colour and its shade for each lane's balloon.
 const SWING_AT = 280; // ms into the cast animation when the staff swings forward
@@ -769,7 +769,7 @@ export default function BalloonPop({ onScore, onFinish }) {
 
   return (
     <section className="mg-balloon-game mg-frame mg-frame--spell">
-      {/* Armin explains the game above the frame; the clue is on the spell scroll inside it */}
+      {/* the clue is on the spell scroll inside it */}
       <FrameHead title="Balloon Pop">
         <TimePill left={left} total={TIME} />
         <span className="mg-fpill" aria-label={`Question ${Math.min(s.i + 1, ROUNDS)} of ${ROUNDS}`}>
@@ -844,9 +844,6 @@ export default function BalloonPop({ onScore, onFinish }) {
           </button>
         </div>
       </div>
-      <p className="mg-legend">
-        🧙 Tap a balloon and the wizard zaps it · ✅ Each right answer = 1 point · ❄️ Ice = slow motion · 🔥 Fire = burns 1 wrong balloon · ⚡ ATP removes 2 wrong balloons
-      </p>
     </section>
   );
 }

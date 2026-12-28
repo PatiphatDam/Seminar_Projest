@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePlay } from './play.js';
 
-// Countdown in seconds. Returns [left, addSeconds, leftRef].
+// Countdown in seconds; stands still while the game waits (components/play.js). Returns [left, addSeconds, leftRef].
 export function useCountdown(total, { running = true, onExpire } = {}) {
+  const { paused } = usePlay();
   const [left, setLeft] = useState(total);
   const leftRef = useRef(total);
   const expire = useRef(onExpire);
   expire.current = onExpire;
 
   useEffect(() => {
-    if (!running || leftRef.current <= 0) return undefined;
+    if (!running || paused || leftRef.current <= 0) return undefined;
     let last = performance.now();
     const id = setInterval(() => {
       const now = performance.now();
@@ -21,7 +23,7 @@ export function useCountdown(total, { running = true, onExpire } = {}) {
       }
     }, 100);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, paused]);
 
   const add = (sec) => {
     leftRef.current = Math.max(0, leftRef.current + sec);
