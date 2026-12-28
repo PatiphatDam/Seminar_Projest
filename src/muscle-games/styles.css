@@ -1500,9 +1500,10 @@
 }
 .mg-factory--stopped .mg-worker, .mg-factory--stopped .mg-worker__limb, .mg-factory--stopped .mg-factory__belt, .mg-factory--stopped .mg-crate:not(.mg-crate--falling), .mg-factory--stopped .mg-factory__dial::after { animation-play-state: paused; }
 
-.mg-crate { position: absolute; left: calc(-1 * var(--cw) - 18px); bottom: var(--cb); width: var(--cw); height: var(--ch); z-index: 2; animation: mg-belt var(--dur) linear forwards; }
+.mg-crate { position: absolute; left: calc(var(--mw) - var(--cw)); bottom: var(--cb); width: var(--cw); height: var(--ch); z-index: 2; animation: mg-belt var(--dur) linear forwards; }
 .mg-crate--grabbed { animation-play-state: paused; }
-@keyframes mg-belt { from { left: calc(-1 * var(--cw) - 18px); } to { left: calc(100% - var(--cw) * 1.2); } }
+/* a crate starts hidden behind the machine, its front edge at the way out, so a slow belt shows it at once */
+@keyframes mg-belt { from { left: calc(var(--mw) - var(--cw)); } to { left: calc(100% - var(--cw) * 1.2); } }
 /* Missed crate: pivots on the belt's end (its bottom centre sits on the edge), tipping faster and faster, then drops (gravity). */
 .mg-crate--falling { left: calc(100% - var(--cw) * 1.2); z-index: 1; transform-origin: 50% 100%; animation: mg-crate-fall 1s forwards; }
 @keyframes mg-crate-fall {

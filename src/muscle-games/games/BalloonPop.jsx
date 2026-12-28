@@ -563,8 +563,9 @@ export default function BalloonPop({ onScore, onFinish }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const s = st.current;
   const q = questions[s.i];
-  // a balloon takes about 18 s to fall through the sky (a little quicker in later rounds), so each clue lasts ~20 s
-  const duration = Math.max(15, 18.5 - s.i * 0.35);
+  // each clue has an equal share of the time (30 s of the 5 minutes); its balloons fall for most of it, a little
+  // quicker in later rounds (27.8 s down to 23 s), so all 10 clues fit in the time even if every balloon falls far
+  const duration = (TIME / ROUNDS) * (0.925 - s.i * 0.0175);
   const [left] = useCountdown(TIME, { running: !s.over, onExpire: () => end() });
 
   function end() {

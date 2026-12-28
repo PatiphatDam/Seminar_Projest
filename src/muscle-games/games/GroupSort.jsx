@@ -12,14 +12,14 @@ const MODES = [
     title: 'Picture Match',
     icon: '🖼️',
     desc: 'Solve the case: tie each muscle picture to its facts.',
-    meta: '2 stages · 24 pairs · 3 min · 3 lives',
+    meta: '2 stages · 24 pairs · 5 min · 3 lives',
   },
   {
     id: 'conveyor',
     title: 'Conveyor Sort',
     icon: '📦',
     desc: 'Work the factory: pack each crate into its muscle group.',
-    meta: '2 stages · 24 crates · 3 min · 3 lives',
+    meta: '2 stages · 24 crates · 5 min · 3 lives',
   },
 ];
 

@@ -5,7 +5,7 @@ export const GAMES = [
     goal: 'Zap the balloon that matches each muscle function or property.',
     lo: 'OL1',
     loText: 'Explain the major functions and physiological properties of muscular tissue',
-    minutes: '3–4 min',
+    minutes: '5 min',
     keys: ['balloon-pop'],
     resultStyle: 'poster', // end screen: a WANTED poster stamped MISSION COMPLETE (components/PosterResult.jsx)
     intro: 'Good luck! You can do it 💪',
@@ -16,7 +16,7 @@ export const GAMES = [
     goal: 'Sort muscle facts by picture or on a conveyor belt: the three muscle types, then the layers inside skeletal muscle.',
     lo: 'OL2',
     loText: 'Differentiate the gross and microscopic characteristics of skeletal, cardiac and smooth muscle',
-    minutes: '3 min',
+    minutes: '5 min',
     keys: ['group-sort:memory', 'group-sort:conveyor'],
     // end screens (components/StyledResults.jsx): a case report for Picture Match, a delivery manifest for Conveyor
     resultStyle: { 'group-sort:memory': 'casefile', 'group-sort:conveyor': 'manifest' },
@@ -29,7 +29,7 @@ export const GAMES = [
     goal: 'Build a muscle from its 3D parts and zoom in, from the whole muscle to the myofilaments.',
     lo: 'OL3',
     loText: 'Explain the structural organization of skeletal muscle from the whole muscle to the molecular level',
-    minutes: '5 min',
+    minutes: '10 min',
     keys: ['diameter'],
     resultStyle: 'drawing', // end screen: an engineering drawing sheet (components/StyledResults.jsx)
     intro: 'Let’s zoom into a muscle! 🔬',

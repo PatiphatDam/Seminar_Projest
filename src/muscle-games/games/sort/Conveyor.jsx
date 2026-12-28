@@ -2,7 +2,7 @@ import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useFx } from '../../fx/Fx.jsx';
 import { Lives, useCountdown } from '../../components/Hud.jsx';
 import FrameHead, { TimePill } from '../../components/FrameHead.jsx';
-import { usePausedClock } from '../../components/play.js';
+import { usePlay } from '../../components/play.js';
 import { scoreOutOf10 } from '../meta.js';
 import { RULES } from '../rules.js';
 import { shuffle } from '../util.js';
@@ -12,6 +12,13 @@ import { STAGES, TOTAL_FACTS, groupOf } from './data.js';
 // levels of stage 2 for its 12 crates. A crate packed in the wrong bin or left to fall off costs a heart.
 const { time: TIME, lives: LIVES } = RULES['group-sort:conveyor'];
 const STAGE_BREAK_MS = 1600;
+// The belt's speed comes from the time limit. A stage lasts the gaps between its crates plus the last crate's ride, so
+// with rides of RIDE gaps and a few seconds spare, both stages fit in the time even if every crate rides to the end.
+// It starts slower than average and speeds up with each crate. A belt left empty by a quick player gets its next crate at once.
+const RIDE = 1.6;
+const GAP = (TIME - 8) / (TOTAL_FACTS - STAGES.length + STAGES.length * RIDE); // average seconds between crates
+const pace = (n) => 1.2 - (0.4 * n) / (TOTAL_FACTS - 1); // crate n: 1.2 (slow) down to 0.8 (quick)
+const EMPTY_WAIT = 0.4; // seconds
 // The arm slides to the crate, reaches down and closes its claws at REACH_MS, then lifts it away.
 const REACH_MS = 360;
 const GRAB_MS = 720;
@@ -135,12 +142,14 @@ export default function Conveyor({ onScore, onFinish }) {
   const [arm, setArm] = useState({ x: '50%', key: 0, card: null, mark: null });
   const [binFx, setBinFx] = useState({});
   const [over, setOver] = useState(false);
-  const st = useRef({ sorted: 0, wrong: 0, fell: 0, lives: LIVES, mistakes: [], crates: [], n: 0, grabs: 0, t0: performance.now(), stage: 0, made: 0, handled: 0, pause: 0 });
+  const st = useRef({ sorted: 0, wrong: 0, fell: 0, lives: LIVES, mistakes: [], crates: [], n: 0, grabs: 0, stage: 0, made: 0, handled: 0, wait: 0.3 });
   const [, rerender] = useReducer((x) => x + 1, 0);
   const timers = useRef([]);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
   const s = st.current;
-  const waiting = usePausedClock(s);
+  const { paused } = usePlay();
+  const waiting = useRef(paused);
+  waiting.current = paused;
   const beltRef = useRef(belt);
   beltRef.current = belt;
   const beltEl = useRef(null);
@@ -153,25 +162,31 @@ export default function Conveyor({ onScore, onFinish }) {
 
   useEffect(() => {
     fx.say(`Stage 1: ${STAGES[0].title}`, 'happy', 'point');
-    let t;
-    const spawn = () => {
-      if (overRef.current) return;
+    let last = performance.now();
+    // s.wait = seconds until the next crate; it stands still while the game waits
+    const t = setInterval(() => {
+      const now = performance.now();
+      const dt = (now - last) / 1000;
+      last = now;
       const pool = pools[s.stage];
-      // the game is waiting, this stage's crates are all out, or the bins are changing: wait
-      if (waiting.current || s.made >= pool.length || performance.now() < s.pause) {
-        t = setTimeout(spawn, 200);
-        return;
-      }
-      const elapsed = (performance.now() - s.t0) / 1000;
+      if (overRef.current || waiting.current || s.made >= pool.length) return;
+      if (s.made > 0 && !beltRef.current.length) s.wait = Math.min(s.wait, EMPTY_WAIT);
+      s.wait -= dt;
+      if (s.wait > 0) return;
+      const gap = GAP * pace(s.n);
+      const dur = gap * RIDE;
       const card = pool[s.made];
       s.made += 1;
       s.n += 1;
-      setBelt((b) => [...b, { uid: s.n, card, stage: STAGES[s.stage], dur: Math.max(4.4, 8 - elapsed * 0.07) }]);
-      t = setTimeout(spawn, Math.max(1300, 2600 - elapsed * 25));
-    };
-    t = setTimeout(spawn, 300);
+      s.wait = gap;
+      setBelt((b) => [...b, { uid: s.n, card, stage: STAGES[s.stage], dur }]);
+      // the rollers turn at the crates' speed (their own animation moves 20 px in 0.7 s)
+      const belt = beltEl.current?.querySelector('.mg-factory__belt');
+      const roll = belt?.getAnimations()[0];
+      if (roll) roll.playbackRate = (belt.offsetWidth / dur) * (0.7 / 20);
+    }, 100);
     return () => {
-      clearTimeout(t);
+      clearInterval(t);
       timers.current.forEach(clearTimeout);
     };
   }, [fx, pools, s, waiting]);
@@ -204,7 +219,7 @@ export default function Conveyor({ onScore, onFinish }) {
     s.stage += 1;
     s.made = 0;
     s.handled = 0;
-    s.pause = performance.now() + STAGE_BREAK_MS;
+    s.wait = STAGE_BREAK_MS / 1000;
     later(() => {
       setStageIdx(s.stage);
       fx.sound('win');
