@@ -45,9 +45,15 @@ async function playMove(frame, move, live) {
   steps.push({ transform: at(frames - 1), offset: 1 });
   frame.append(img);
   frame.classList.add('is-moving');
+  const anim = img.animate(steps, { duration: (frames / fps) * 1000, fill: 'forwards' });
+  // The browser keeps the steps' first size, so a resize (a turned phone) would show pieces of two frames: stop there.
+  const width = frame.offsetWidth;
+  const watch = new ResizeObserver(() => frame.offsetWidth !== width && anim.finish());
+  watch.observe(frame);
   try {
-    await img.animate(steps, { duration: (frames / fps) * 1000, fill: 'forwards' }).finished;
+    await anim.finished;
   } finally {
+    watch.disconnect();
     img.remove();
     if (live()) frame.classList.remove('is-moving');
   }

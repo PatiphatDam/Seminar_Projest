@@ -45,22 +45,40 @@ function GameCard({ g, n }) {
 
 const MOVES = ['hello', 'fidget', 'flex']; // Armin greets, then shows off, resting in between
 
+// A cat ear like the ones on Armin's hood, on a top corner of his speech bubble.
+function Ear({ side }) {
+  return (
+    <svg className={`mg-says__ear mg-says__ear--${side}`} viewBox="0 0 46 40" aria-hidden="true">
+      <path d="M3 40 L9 5 Q10 0 15 3 L44 40Z" fill="#e5383f" />
+      <path d="M10 40 L14 12 L36 40Z" fill="#fff3ea" />
+      <path d="M14 40 L17 22 L31 40Z" fill="#ffb0b4" />
+    </svg>
+  );
+}
+
 export default function GamesHub() {
   const { hubTitle } = useGamesConfig();
   return (
     <main className="mg-page">
+      {hubTitle && (
+        <div className="mg-hub-title">
+          <p className="mg-eyebrow">Muscular Tissues I</p>
+          <h1>Games</h1>
+        </div>
+      )}
       <header className="mg-hub-hero">
         <Armin moves={MOVES} className="mg-hub-hero__mascot" />
-        <div>
-          {hubTitle && (
-            <>
-              <p className="mg-eyebrow">Muscular Tissues I</p>
-              <h1>Games</h1>
-            </>
-          )}
-          <p className="mg-lede">
-            Hi, I’m <strong>Armin</strong>, your muscle buddy! Each game is worth 10 points and your best
-            score counts. Every game is open, so play in any order.
+        <div className="mg-says">
+          <Ear side="l" />
+          <Ear side="r" />
+          <svg className="mg-says__tail" viewBox="0 0 32 32" aria-hidden="true">
+            <path className="mg-says__line" d="M27 4 L3 17 L27 30" />
+            <path className="mg-says__gap" d="M23.5 8.5h6v17h-6z" />
+          </svg>
+          <p className="mg-says__hi">Hi, I’m Armin!</p>
+          <p>
+            I’m your muscle buddy. Each game is worth <b>10 points</b> and your <b>best score</b> counts. Every game is
+            open, so play in any order!
           </p>
         </div>
       </header>
