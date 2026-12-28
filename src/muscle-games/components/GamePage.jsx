@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useScores } from '../scores.jsx';
-import { Armin, MascotBar, useFx } from '../fx/Fx.jsx';
+import { Armin } from '../fx/Armin.jsx';
+import { MascotBar, useFx } from '../fx/Fx.jsx';
 import { HudContext } from './FrameHead.jsx';
 import { GAMES, MAX_SCORE, bestOf } from '../games/meta.js';
 import { useGamesConfig } from '../config.js';
@@ -156,7 +157,7 @@ export default function GamePage({ game, Game }) {
       fx.sound('win');
       if (final >= 8) fx.burst(window.innerWidth / 2, window.innerHeight / 3, 48);
       // a full score: Armin jumps and cheers (in every game, Balloon Pop too); otherwise a line for the score
-      if (final >= MAX_SCORE) fx.say(...cheer(final), 'jump');
+      if (final >= MAX_SCORE) fx.say(...cheer(final), 'hop');
       else fx.say(...cheer(final));
       setResult({ score: final, key, isNewBest, summary: info.summary, mission: info.mission, crates: info.crates, mistakes, runId, save: 'saving' });
       saving.then((save) => setResult((r) => (r?.runId === runId ? { ...r, save } : r)));
@@ -220,7 +221,7 @@ export default function GamePage({ game, Game }) {
             {/* a full score: Armin jumps and cheers on the result card (the bar behind it is covered) */}
             {result.score >= MAX_SCORE && (
               <div className="mg-result__cheer">
-                <Armin mood="wow" act="jump" className="mg-result__mascot" />
+                <Armin mood="happy" act="hop" className="mg-result__mascot" />
                 <p>Perfect score! 🎉</p>
               </div>
             )}

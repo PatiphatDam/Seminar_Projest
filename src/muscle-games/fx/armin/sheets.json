@@ -1,0 +1,42 @@
+{
+ "fps": 30,
+ "ratio": 0.9042,
+ "figure": {
+  "x": 0.1922,
+  "y": 0.1413,
+  "w": 0.6396,
+  "h": 0.8478
+ },
+ "stills": [
+  "happy",
+  "wow",
+  "sad"
+ ],
+ "moves": {
+  "hello": {
+   "frames": 78,
+   "cols": 10,
+   "rows": 8
+  },
+  "fidget": {
+   "frames": 72,
+   "cols": 9,
+   "rows": 8
+  },
+  "flex": {
+   "frames": 78,
+   "cols": 10,
+   "rows": 8
+  },
+  "point": {
+   "frames": 72,
+   "cols": 9,
+   "rows": 8
+  },
+  "hop": {
+   "frames": 57,
+   "cols": 8,
+   "rows": 8
+  }
+ }
+}

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { GAMES, MAX_SCORE, bestOf } from './games/meta.js';
 import { useScores } from './scores.jsx';
 import { BalloonScene, DiameterScene, GroupSortScene } from './covers.jsx';
-import { Armin } from './fx/Fx.jsx';
+import { Armin } from './fx/Armin.jsx';
 import { useGamesConfig } from './config.js';
 
 const SCENES = { 'balloon-pop': BalloonScene, 'group-sort': GroupSortScene, diameter: DiameterScene };
@@ -43,12 +43,14 @@ function GameCard({ g, n }) {
   );
 }
 
+const MOVES = ['hello', 'fidget', 'flex']; // Armin greets, then shows off, resting in between
+
 export default function GamesHub() {
   const { hubTitle } = useGamesConfig();
   return (
     <main className="mg-page">
       <header className="mg-hub-hero">
-        <Armin mood="happy" className="mg-hub-hero__mascot" />
+        <Armin moves={MOVES} className="mg-hub-hero__mascot" />
         <div>
           {hubTitle && (
             <>
