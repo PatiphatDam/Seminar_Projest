@@ -92,12 +92,14 @@ export const useFx = () => useContext(ApiContext);
 export const useFxState = () => useContext(StateContext);
 export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
+// Armin above the game, with the game's buttons. His lines have no bubble (the how-to-play card explains the game):
+// only screen readers get them.
 export function MascotBar({ fallback, children }) {
   const { speech } = useFxState();
   return (
     <div className="mg-mascot-bar">
       <Armin run={speech.id} mood={speech.mood} act={speech.act} className="mg-mascot-bar__mascot" />
-      <p key={`b${speech.id}`} className={`mg-mascot-bar__bubble${speech.act === 'point' ? ' mg-mascot-bar__bubble--nudge' : ''}`} role="status" aria-live="polite">
+      <p className="mg-mascot-bar__line" role="status" aria-live="polite">
         {speech.text || fallback}
       </p>
       {children}
