@@ -92,7 +92,7 @@ export const useFx = () => useContext(ApiContext);
 export const useFxState = () => useContext(StateContext);
 export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-export function MascotBar({ fallback }) {
+export function MascotBar({ fallback, children }) {
   const { speech } = useFxState();
   return (
     <div className="mg-mascot-bar">
@@ -100,6 +100,7 @@ export function MascotBar({ fallback }) {
       <p key={`b${speech.id}`} className={`mg-mascot-bar__bubble${speech.act === 'point' ? ' mg-mascot-bar__bubble--nudge' : ''}`} role="status" aria-live="polite">
         {speech.text || fallback}
       </p>
+      {children}
     </div>
   );
 }

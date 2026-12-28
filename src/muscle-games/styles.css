@@ -718,7 +718,7 @@
 .mg-howto .mg-howto__skip { color: #8a4b4f; }
 .mg-howto .mg-howto__next { border-radius: 999px; background: #d42b33; color: #fff; font-size: 17px; font-weight: 900; box-shadow: 0 4px 0 #a81f28; }
 .mg-howto__next:active { transform: translateY(3px); }
-.mg-howto :focus-visible, .mg-fpill--help:focus-visible { outline: 3px solid #1d6fd8; outline-offset: 2px; }
+.mg-howto :focus-visible { outline: 3px solid #1d6fd8; outline-offset: 2px; }
 .mg-howto__dots { display: flex; }
 .mg-howto__dots button { display: grid; place-items: center; min-width: 22px; height: 44px; }
 .mg-howto__dots button::before { content: ''; width: 10px; height: 10px; border-radius: 9px; background: #f0bab6; transition: width 0.2s; }
@@ -726,13 +726,33 @@
 .mg-countin { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgb(11 7 16 / 0.35); }
 .mg-countin span { color: #fff; font: 900 min(38vw, 190px)/1 var(--font); -webkit-text-stroke: 14px #c9222b; paint-order: stroke fill; animation: mg-countin 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
 @keyframes mg-countin { from { transform: scale(2); opacity: 0; } 45% { transform: none; opacity: 1; } }
-.mg-fpill--help { position: relative; justify-content: center; min-width: 32px; cursor: pointer; }
-@media (max-width: 560px) { /* beside the title, so it takes no row of its own */
-  .mg-fhead, .mg-zp__top { position: relative; }
-  .mg-fpill--help { position: absolute; right: 0; top: -3px; }
-  .mg-fhead__title, .mg-zp__dwg { padding-right: 40px; }
+/* Armin's card while the game is stopped */
+.mg-stopped { max-width: 330px; }
+.mg-stopped .mg-howto__card { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 14px; text-align: center; }
+.mg-stopped h2 { justify-content: center; font-size: 24px; }
+.mg-stopped .mg-howto__next { min-height: 50px; margin: 6px 0 4px; cursor: pointer; }
+.mg-stopped__more { display: grid; place-items: center; min-height: 44px; border-radius: 999px; background: #ffe6e0; color: #a81f28; font-size: 16px; font-weight: 800; cursor: pointer; }
+.mg-stopped__more:hover { background: #ffd8d0; }
+/* Stop, restart, how to play: beside Armin's bubble, in his red */
+.mg-gbtns { display: flex; gap: 8px; margin-left: auto; flex: none; }
+.mg-gbtns button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px 0 11px; border-radius: 14px;
+  background: #d42b33; color: #fff; font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 #a81f28; cursor: pointer;
 }
-.mg-fpill--help::after { content: ''; position: absolute; inset: -8px -6px; } /* a finger-sized target */
+.mg-gbtns button:hover { filter: brightness(1.08); }
+.mg-gbtns button:active { transform: translateY(2px); box-shadow: 0 1px 0 #a81f28; }
+.mg-gbtns button:focus-visible { outline: 3px solid #1d6fd8; outline-offset: 2px; }
+.mg-gbtns i { font-style: normal; }
+.mg-gbtns svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 560px) {
+  .mg-gbtns { gap: 5px; }
+  .mg-gbtns i { display: none; }
+  .mg-gbtns button { flex-direction: column; gap: 0; width: 50px; min-height: 46px; padding: 0; border-radius: 12px; font-size: 11.5px; line-height: 1.2; }
+}
+/* no room for the bubble beside the buttons: only screen readers get it */
+@media (max-width: 350px) {
+  .mg-mascot-bar:has(.mg-gbtns) .mg-mascot-bar__bubble { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
 @media (min-width: 768px) { .mg-howto { --top: 70px; } } /* wide screens keep the host's top bar */
 /* small phones: a smaller Armin and tighter rules, so the buttons stay in view */
 @media (max-height: 700px) {

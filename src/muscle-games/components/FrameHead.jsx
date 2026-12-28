@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect } from 'react';
 import { useFx } from '../fx/Fx.jsx';
 import { MAX_SCORE } from '../games/meta.js';
-import { usePlay } from './play.js';
 
 // The live score and session best of the game being played, given by GamePage to the game's frame header.
 export const HudContext = createContext({ score: 0, best: null });
@@ -11,7 +10,6 @@ export const HudContext = createContext({ score: 0, best: null });
 // through its frame's class; `pill` and `title` let a game reuse its own class names.
 export default function FrameHead({ title, children, className = 'mg-fhead', titleClass = 'mg-fhead__title', pill = 'mg-fpill' }) {
   const { score, best } = useContext(HudContext);
-  const { openGuide } = usePlay();
   return (
     <div className={className}>
       <span className={titleClass}>{title}</span>
@@ -22,11 +20,6 @@ export default function FrameHead({ title, children, className = 'mg-fhead', tit
       <span className={pill} aria-label={`Your best ${best ?? 'none yet'}`}>
         Best {best ?? '—'}
       </span>
-      {openGuide && (
-        <button type="button" className={`${pill} mg-fpill--help`} onClick={openGuide} aria-label="How to play" title="How to play">
-          ?
-        </button>
-      )}
     </div>
   );
 }

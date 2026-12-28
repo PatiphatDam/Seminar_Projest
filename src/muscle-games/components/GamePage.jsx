@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useScores } from '../scores.jsx';
 import { MascotBar, useFx } from '../fx/Fx.jsx';
@@ -7,6 +7,7 @@ import { GAMES, MAX_SCORE, bestOf } from '../games/meta.js';
 import { useGamesConfig } from '../config.js';
 import { deliver, onOutboxChange, pendingFor } from '../outbox.js';
 import PlayGate from './HowTo.jsx';
+import { GateContext } from './play.js';
 import Cheer from './Cheer.jsx';
 import PosterResult from './PosterResult.jsx';
 import { CaseFileResult, DrawingResult, ManifestResult } from './StyledResults.jsx';
@@ -73,6 +74,35 @@ function PageHead({ game }) {
   );
 }
 
+// Stop, restart and how to play, beside Armin above the game being played.
+function GameButtons({ show }) {
+  return (
+    <div className="mg-gbtns" role="group" aria-label="Game controls">
+      <button type="button" onClick={() => show('stop')} aria-label="Stop game">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8.500 5.500v13M15.500 5.500v13" strokeWidth="4" />
+        </svg>
+        Stop
+      </button>
+      <button type="button" onClick={() => show('over')} aria-label="Restart game">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12a7 7 0 1 1-2.200-5.100M19 3.500V8h-4.500" />
+        </svg>
+        Restart
+      </button>
+      <button type="button" onClick={() => show('again')} aria-label="How to play, shown by Armin again">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20V4l4.500 3.500h7L20 4v16a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 20z" strokeWidth="2" />
+          <path d="M9.800 12a2.200 2.200 0 1 1 3.200 2c-.7.300-1 .7-1 1.400M12 18.300v.1" strokeWidth="2" />
+        </svg>
+        <span>
+          How to<i> play</i>
+        </span>
+      </button>
+    </div>
+  );
+}
+
 // Shared frame for every game: page header, Armin above the game, the live score out of 10 and session best (shown in
 // each game's own frame header, see FrameHead), results, review and replay.
 export default function GamePage({ game, Game }) {
@@ -82,6 +112,7 @@ export default function GamePage({ game, Game }) {
   const [run, setRun] = useState(0);
   const [score, setScore] = useState(0);
   const [result, setResult] = useState(null);
+  const [gate, setGate] = useState(null); // opens Armin's cards over the game being played
   const keyRef = useRef(game.keys[0]);
   const runIdRef = useRef(newRunId());
   // A game may register a function returning { score, info } for a run that is left before it ends.
@@ -173,6 +204,8 @@ export default function GamePage({ game, Game }) {
     });
   }, [queuedRunId, playerId]);
 
+  const restartRef = useRef(null);
+  const gateValue = useMemo(() => ({ setGate, restart: () => restartRef.current() }), []);
   const restart = () => {
     reportExit();
     reportedRef.current = false;
@@ -184,6 +217,7 @@ export default function GamePage({ game, Game }) {
     setScoreKey(game.keys[0]);
   };
 
+  restartRef.current = restart;
   // Group Sort asks for a mode first and puts the how-to-play card in front of the mode itself.
   const Gate = game.modeLabels ? Fragment : PlayGate;
   const ResultScreen = result ? screenFor(game, result.key) : null;
@@ -191,20 +225,22 @@ export default function GamePage({ game, Game }) {
   return (
     <main className="mg-page mg-page--game">
       {gameHeader && <PageHead game={game} />}
-      <MascotBar fallback={game.intro} />
+      <MascotBar fallback={game.intro}>{gate && !result && <GameButtons show={gate.show} />}</MascotBar>
 
       <div className="mg-game-stage">
         <HudContext.Provider value={{ score, best: bestOf(game, best) }}>
-          <Gate key={run} {...(!game.modeLabels && { id: game.id })}>
-            <Game
-              fresh={run > 0}
-              runId={runIdRef.current}
-              onScore={setScore}
-              onFinish={finish}
-              setScoreKey={setScoreKey}
-              setExitReport={setExitReport}
-            />
-          </Gate>
+          <GateContext.Provider value={gateValue}>
+            <Gate key={run} {...(!game.modeLabels && { id: game.id })}>
+              <Game
+                fresh={run > 0}
+                runId={runIdRef.current}
+                onScore={setScore}
+                onFinish={finish}
+                setScoreKey={setScoreKey}
+                setExitReport={setExitReport}
+              />
+            </Gate>
+          </GateContext.Provider>
         </HudContext.Provider>
       </div>
 
