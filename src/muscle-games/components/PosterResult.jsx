@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Cheer from './Cheer.jsx';
 
 // Balloon Pop's end screen: a WANTED poster nailed up in the night town, stamped in red MISSION COMPLETE (all 10 clues
 // played with a heart left) or MISSION FAILED (out of hearts or time first). It shows only
@@ -86,6 +87,7 @@ export default function PosterResult({ result, best, max, saveText, onRestart })
             <feDisplacementMap in="SourceGraphic" scale="12" />
           </filter>
         </svg>
+        <Cheer score={result.score} max={max} />
         <article className="mg-poster">
           <span className="mg-poster__nail mg-poster__nail--tl" />
           <span className="mg-poster__nail mg-poster__nail--tr" />

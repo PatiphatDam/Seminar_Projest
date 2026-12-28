@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Cheer from './Cheer.jsx';
 import { STAGES } from '../games/sort/data.js';
 import muscleArt from '../games/diameter/art/muscle-full.webp';
 import filamentsArt from '../games/diameter/art/filaments-full.webp';
@@ -55,6 +56,7 @@ export function CaseFileResult({ result, best, max, saveText, onRestart }) {
   return (
     <div className="mg-result mg-result--desk" role="dialog" aria-modal="true" aria-labelledby="result-title">
       <div className="mg-rwrap">
+        <Cheer score={result.score} max={max} />
         <div className="mg-case">
           <div className="mg-case__tab">CASE Nº 02 · OL2</div>
           <div className="mg-case__folder">
@@ -151,6 +153,7 @@ export function ManifestResult({ result, best, max, saveText, onRestart }) {
   return (
     <div className="mg-result mg-result--dock" role="dialog" aria-modal="true" aria-labelledby="result-title">
       <div className="mg-rwrap">
+        <Cheer score={result.score} max={max} />
         <div className="mg-clipboard">
           <span className="mg-clipboard__clip" aria-hidden="true" />
           <article className="mg-manifest">
@@ -248,6 +251,7 @@ export function DrawingResult({ result, best, max, saveText, onRestart }) {
   return (
     <div className="mg-result mg-result--blueprint" role="dialog" aria-modal="true" aria-labelledby="result-title">
       <div className="mg-rwrap">
+        <Cheer score={result.score} max={max} />
         <article className="mg-dwg">
           <p className="mg-dwg__meta">
             <span>DIAMETER / DWG-06</span>

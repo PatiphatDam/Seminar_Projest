@@ -42,7 +42,7 @@ export function FxProvider({ children }) {
         const r = el.getBoundingClientRect();
         return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
       },
-      // act: a move Armin plays once, then he stands still again ('point' at his first line, 'hop' to cheer)
+      // act: a move Armin plays once, then he stands still again ('point' at his first line)
       say(text, mood = 'happy', act = null) {
         setSpeech((s) => ({ text, mood, act, id: s.id + 1 }));
       },
